@@ -1,0 +1,585 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\usepackage{enumitem}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathcal F}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\dd}{\,d}
+\title{Strict nonsharpness of the optimal-transport lower bound\\for mirror camouflaging}
+\author{}
+\date{December 10, 2026}
+\begin{document}
+\maketitle
+\begin{center}
+\small\textit{AI-assisted research manuscript. This argument has not been externally peer reviewed or formally verified. No claim of independent human certification is made.}
+\end{center}
+
+\begin{abstract}
+We consider the normalized mean resistance, or visibility index, of reflecting bodies of fixed volume fraction inside the Euclidean unit ball. Plakhov and Roshchina obtained a lower bound by a constrained optimal-transport relaxation and left its sharpness open. We prove that their exact, undiscretized transport bound is strictly smaller than the geometric infimum for every dimension $d\ge2$ and every volume fraction $0<a<1$. The gap is uniform on compact subintervals of $(0,1)$, although the proof does not give an explicit numerical gap. The essential additional constraint is a rigidity statement for near equality in the phase-volume and chord-length inequalities: the limiting chord occupation must be the constant fraction $1-a$ of the full free phase measure. Every optimal transport plan violates this constraint. The angular reduction itself is exact, as follows from an orthogonal-group averaging construction. The result determines the nonsharpness of the published relaxation; it does not evaluate the geometric optimum or settle its endpoint asymptotic rates.
+\end{abstract}
+
+\tableofcontents
+
+\section{Problem, normalization, and statement}
+
+Let $d\ge2$, let $B\subset\R^d$ be the open unit ball, and write $S=\partial B$. Denote by $b_k$ the volume of the unit ball in $\R^k$ and by $s=|S|=d b_d$ the area of $S$. Put
+\begin{equation}\label{eq:constants}
+A=\frac{d+1}{4},\qquad
+\alpha=\frac{b_{d-1}}{b_d},\qquad
+h=\frac1\alpha,\qquad
+c=s b_{d-1},\qquad
+\widehat\lambda=\frac A\alpha.
+\end{equation}
+
+We use the billiard class of \cite{PR}: compact finitely connected sets $D\subset\overline B$ with piecewise smooth reflecting boundary, with the almost-everywhere defined exterior billiard scattering map described there. Exceptional trajectories through singular boundary points or with finite-time reflection accumulation are discarded as null sets. No convexity of $D$, uniform bound on its number of reflections, or uniform bound on its number of boundary pieces is imposed. The ball containing the body is the fixed ambient container.
+
+An incoming state is labelled $(v,n)\in S\times S$, with actual incoming velocity $-v$ and entry position $n$. Its normalized flux law is
+\begin{equation}\label{eq:mu}
+d\mu(v,n)=\frac{\langle v,n\rangle_+}{c}\,dv\,dn.
+\end{equation}
+This is a probability measure. Write $(v^+,n^+)$ for the outgoing velocity and position. The scattering map preserves $\mu$. The body volume fraction and normalized visibility are
+\begin{equation}\label{eq:geom}
+a(D)=\frac{|D|}{b_d},\qquad
+\F(D)=A\int(1+v\cdot v^+)\,d\mu(v,n).
+\end{equation}
+These agree with the normalization in \cite{PR}, in which the unit ball has volume fraction and visibility equal to one. The geometric infimum is
+\begin{equation}\label{eq:M}
+M_d(a)=\inf\{\F(D):D\text{ is admissible},\ a(D)=a\},
+\qquad 0<a<1.
+\end{equation}
+
+The sharpness question is also explicitly retained in Section~5.3 of the later survey \cite{Survey}, whose online text records acceptance in September 2026 and assignment to a 2027 issue. We cite that survey only for the literature status; it supplies no additional premise for the proof.
+
+Let $\Gamma_{\mu,\mu}$ denote the probability measures on $(S\times S)^2$ with both marginals $\mu$. Coordinates are written $(v_1,n_1,v_2,n_2)$. For $\nu\in\Gamma_{\mu,\mu}$ define
+\begin{equation}\label{eq:F12}
+F_1(\nu)=1-\alpha\int|n_2-n_1|\,d\nu,
+\qquad
+F_2(\nu)=A\int(1+v_1\cdot v_2)\,d\nu.
+\end{equation}
+Let $\nu_D$ be the coupling induced by the actual scattering map. The phase-volume inequality and the elementary comparison of path length with endpoint distance give
+\begin{equation}\label{eq:relaxation}
+a(D)\le F_1(\nu_D),\qquad \F(D)=F_2(\nu_D).
+\end{equation}
+The exact transport value and its lower envelope for the geometric problem are
+\begin{equation}\label{eq:IL}
+I_d(\lambda)=\min_{\nu\in\Gamma_{\mu,\mu}}
+\{F_2(\nu)-\lambda F_1(\nu)\},\qquad
+L_d(a)=\sup_{\lambda\ge0}\{\lambda a+I_d(\lambda)\}.
+\end{equation}
+The minimum exists by weak compactness of the coupling set and continuity of the cost. Section~\ref{sec:angular} verifies that $L_d$ is precisely the exact bound $I^*$ in Theorem~5 of \cite{PR}; no numerical discretization is involved.
+
+\begin{theorem}[Strict nonsharpness]\label{thm:main}
+For every $d\ge2$ and every $0<a<1$,
+\begin{equation}\label{eq:strict}
+M_d(a)>L_d(a).
+\end{equation}
+Moreover, for every $0<a_0<a_1<1$ there exists a number $\delta(d,a_0,a_1)>0$ such that
+\begin{equation}\label{eq:uniform}
+M_d(a)\ge L_d(a)+\delta(d,a_0,a_1)
+\qquad(a_0\le a\le a_1).
+\end{equation}
+\end{theorem}
+
+The theorem excludes both an attaining body and any sequence of admissible bodies approaching the transport bound at a fixed interior volume fraction. It makes no assertion that the numerical value of $M_d(a)$ has been determined. It also leaves open possible asymptotic agreement of appropriate leading terms as $a\to0$ or $a\to1$.
+
+\section{The exact angular reduction}\label{sec:angular}
+
+For $(v,n)$ distributed according to $\mu$, the angle $\varphi=\arccos(v\cdot n)$ has the probability law
+\begin{equation}\label{eq:sigma}
+d\sigma(\varphi)=(d-1)\sin^{d-2}\varphi\cos\varphi\,d\varphi,
+\qquad 0\le\varphi\le\frac\pi2.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:moment}
+\sigma([0,x])=\sin^{d-1}x,
+\qquad
+\int\cos\varphi\,d\sigma(\varphi)=\frac h2.
+\end{equation}
+The latter identity follows by a beta integral, or by integrating the free chord length in the ball.
+
+For $\lambda>0$ set $\Lambda=\alpha\lambda/A$. Define
+\begin{equation}\label{eq:kappa}
+\kappa_\Lambda(\theta)
+=\min_{0\le\eta\le(\pi-\theta)/2}
+\{\cos(\theta+2\eta)+2\Lambda\sin\eta\},
+\qquad 0\le\theta\le\pi.
+\end{equation}
+The pointwise four-vector minimization at fixed incidence angles $\varphi,\psi$ has value
+\begin{equation}\label{eq:K}
+K_\lambda(\varphi,\psi)
+=A\{1+\kappa_\Lambda(\varphi+\psi)\}-\lambda.
+\end{equation}
+This reduction and the minimizing-angle facts recorded below are proved in Sections~2.2--2.3 and the Appendix of \cite{PR}. Its geometry is that a minimizing quadruple is coplanar, lies in a closed half-plane, and has the ordered angles $\varphi,2\eta,\psi$ between consecutive vectors $v_1,n_1,n_2,v_2$. In particular $|n_2-n_1|=2\sin\eta$.
+
+\begin{lemma}[Haar lifting]\label{lem:haar}
+For every $\lambda>0$,
+\begin{equation}\label{eq:angular-exact}
+I_d(\lambda)
+=\min_{\chi\in\Gamma_{\sigma,\sigma}}
+\int K_\lambda(\varphi,\psi)\,d\chi(\varphi,\psi).
+\end{equation}
+Thus the angular inequality (15) in \cite{PR} is an equality.
+\end{lemma}
+
+\begin{proof}
+Pushing any $\nu\in\Gamma_{\mu,\mu}$ forward to its incidence-angle pair gives an element of $\Gamma_{\sigma,\sigma}$. Pointwise minimization gives the inequality from left to right.
+
+For the converse, fix $\chi\in\Gamma_{\sigma,\sigma}$ and choose a Borel minimizing angle $\eta=\eta(\varphi+\psi)$ in \eqref{eq:kappa}. The explicit minimizing-angle formula below provides such a choice, including at the endpoints. In a fixed two-dimensional plane with orthonormal basis $e_1,e_2$, put
+\begin{align*}
+n_1&=e_1,&
+v_1&=\cos\varphi\,e_1-\sin\varphi\,e_2,\\
+n_2&=\cos(2\eta)e_1+\sin(2\eta)e_2,&
+v_2&=\cos(2\eta+\psi)e_1+\sin(2\eta+\psi)e_2.
+\end{align*}
+Apply an independent Haar-uniform orthogonal transformation $R\in O(d)$ to all four vectors. The conditional law of $(Rv_1,Rn_1)$ at fixed $\varphi$ is the unique invariant law on pairs with scalar product $\cos\varphi$. It is precisely the conditional law of $\mu$ at that incidence angle. The same statement holds for the other pair. Thus the pushforward of $\chi\otimes\mathrm{Haar}$ is a coupling in $\Gamma_{\mu,\mu}$. Orthogonal invariance of the cost makes its integral equal to $\int K_\lambda\,d\chi$. This proves the reverse inequality. The use of $O(d)$, rather than only $SO(2)$ in dimension two, includes both tangent orientations.
+\end{proof}
+
+We will use the following scalar facts from the elementary minimization \eqref{eq:kappa}:
+\begin{enumerate}[label=(\roman*),leftmargin=2em]
+\item If $0<\Lambda<1$, put $t_0=\pi-\arcsin\Lambda$. For $0<\theta<t_0$ the minimizing angle $\eta_\Lambda(\theta)$ is unique and positive; it is determined by
+\begin{equation}\label{eq:stationary}
+\sin(\theta+2\eta_\Lambda(\theta))
+=\Lambda\cos\eta_\Lambda(\theta),\qquad
+\frac\pi2<\theta+2\eta_\Lambda(\theta)<\pi.
+\end{equation}
+It is strictly decreasing. For $t_0\le\theta\le\pi$, the minimizing angle is zero. At $\theta=0$, the unique minimizer is $\pi/2$.
+\item For $0<\Lambda<1$, the function $\kappa_\Lambda$ is strictly concave on $[0,t_0]$ and strictly convex on $[t_0,\pi]$. Its derivatives on the two open parts are
+\begin{equation}\label{eq:kappa-derivative}
+\kappa_\Lambda'(\theta)
+=-\Lambda\cos\eta_\Lambda(\theta)\quad(0<\theta<t_0),
+\qquad
+\kappa_\Lambda'(\theta)=-\sin\theta\quad(t_0<\theta<\pi).
+\end{equation}
+\item If $\Lambda=1$, then $\kappa_1(\theta)=\cos\theta$. For $0<\theta<\pi/2$, the two minimizing angles are $0$ and $\pi/2-\theta$. For $\pi/2\le\theta\le\pi$, the only minimizing angle is zero. The endpoint $\theta=0$ has minimizers $0$ and $\pi/2$.
+\item If $\Lambda>1$, then $\kappa_\Lambda(\theta)=\cos\theta$, with minimizing angle zero. The angular value is therefore
+\begin{equation}\label{eq:large-lambda}
+I_d(\lambda)=m_d-\lambda\quad(\lambda\ge\widehat\lambda),
+\qquad
+m_d=A\min_{\chi\in\Gamma_{\sigma,\sigma}}
+\int(1+\cos(\varphi+\psi))\,d\chi.
+\end{equation}
+\end{enumerate}
+These statements concern a single real-variable minimization, not a geometric realizability assertion. For example, differentiation of \eqref{eq:stationary} gives
+\[
+\eta_\Lambda'(\theta)
+=-\frac{\cos(\theta+2\eta)}{\Lambda\sin\eta+2\cos(\theta+2\eta)}<0,
+\]
+and the envelope derivative is \eqref{eq:kappa-derivative}. This also gives strict concavity on the positive-angle branch. The threshold and the two minimizers at $\Lambda=1$ follow by evaluating the endpoints in \eqref{eq:kappa}; the full elementary verification is in \cite{PR}.
+
+\section{Positive support slopes and an elementary quadratic bound}\label{sec:positive}
+
+\begin{lemma}\label{lem:positive}
+For all $\lambda\ge0$,
+\begin{equation}\label{eq:quadratic-I}
+I_d(\lambda)\ge-\frac{\alpha^2}{2A}\lambda^2.
+\end{equation}
+For $0<a<1$, the supremum defining $L_d(a)$ is attained at some
+\begin{equation}\label{eq:positive-slope}
+0<\lambda_*\le\widehat\lambda.
+\end{equation}
+The function $L_d$ is continuous, indeed $\widehat\lambda$-Lipschitz on $[0,1]$.
+\end{lemma}
+
+\begin{proof}
+For a quadruple with incidence angles $\varphi,\psi$, the identity
+\begin{align*}
+\cos\varphi+\cos\psi
+&=\frac12\bigl[(v_1-v_2)\cdot(n_1-n_2)
++(v_1+v_2)\cdot(n_1+n_2)\bigr]\\
+&\le |n_1-n_2|+|v_1+v_2|
+\end{align*}
+uses only that all four vectors are unit vectors. Integrating and using \eqref{eq:moment} gives
+\begin{equation}\label{eq:F1CS}
+F_1(\nu)\le\alpha\int|v_1+v_2|\,d\nu
+\le\alpha\sqrt{\frac{2F_2(\nu)}A}.
+\end{equation}
+Consequently, putting $z=\sqrt{F_2(\nu)}$,
+\[
+F_2(\nu)-\lambda F_1(\nu)
+\ge z^2-\lambda\alpha\sqrt{\frac2A}\,z
+\ge-\frac{\alpha^2\lambda^2}{2A}.
+\]
+This proves \eqref{eq:quadratic-I}.
+
+We have $I_d(0)=0$: the nonnegative cost $F_2$ vanishes for the free scattering coupling, whose outgoing velocity is $-v$. By \eqref{eq:quadratic-I}, $\lambda a+I_d(\lambda)>0$ for sufficiently small positive $\lambda$. For $\lambda\ge\widehat\lambda$, \eqref{eq:large-lambda} gives
+\[
+\lambda a+I_d(\lambda)=m_d-\lambda(1-a)
+\le m_d-\widehat\lambda(1-a).
+\]
+Thus the supremum can be restricted to $[0,\widehat\lambda]$. Continuity and compactness give attainment, and positivity excludes zero as a maximizing slope. The same bounded-slope representation makes $L_d$ Lipschitz.
+\end{proof}
+
+\begin{corollary}[An elementary global estimate]\label{cor:quad}
+Every admissible body with $a(D)=a$ satisfies
+\begin{equation}\label{eq:quad}
+\F(D)\ge\frac{d+1}{8}
+\left(\frac{b_d}{b_{d-1}}\right)^2a^2.
+\end{equation}
+The same expression is a lower bound for $L_d(a)$. In particular the coefficients in dimensions two and three are $3\pi^2/32$ and $8/9$.
+\end{corollary}
+
+\begin{proof}
+Use $a\le F_1(\nu_D)$ in \eqref{eq:F1CS}. For $L_d$, maximize the quadratic lower bound $\lambda a-\alpha^2\lambda^2/(2A)$ over $\lambda\ge0$.
+\end{proof}
+
+\section{Occupation measures and rigidity of near equality}\label{sec:rigidity}
+
+Let
+\begin{equation}\label{eq:Omega}
+d\Omega(x,u)=\frac1c\,dx\,du,
+\qquad (x,u)\in B\times S.
+\end{equation}
+Its total mass is $h$. For the trajectory from $(v,n)$, let $\ell_D(v,n)$ be the length until exit from the ball, and let $(x_D(t),u_D(t))$ denote its position and actual velocity. Define the phase occupation measure
+\begin{equation}\label{eq:PD}
+P_D(f)=\int d\mu(v,n)\int_0^{\ell_D(v,n)}
+f(x_D(t),u_D(t))\,dt.
+\end{equation}
+
+\begin{lemma}[Weighted phase-volume identity]\label{lem:flow}
+For every admissible body,
+\begin{equation}\label{eq:domination}
+0\le P_D\le\ind_{B\setminus D}\Omega.
+\end{equation}
+The difference is the phase measure of the part not reached by trajectories entering through $S$. In particular, if $a(D)=a$ and $r=|n_2-n_1|$,
+\begin{equation}\label{eq:length-sandwich}
+\int r\,d\nu_D\le\int\ell_D\,d\mu\le h(1-a).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On a regular flow tube, the billiard flow preserves Liouville measure, and the boundary-to-flow change of variables has Jacobian equal to the incoming normal flux. The map consisting of an incoming state and elapsed time before its first exit is injective on regular trajectories: tracing a reached phase point backwards gives its unique latest entry through the convex container boundary. A return to the same phase point before exit would instead produce a nonescaping periodic trajectory.
+
+Changing variables on regular tubes therefore identifies \eqref{eq:PD} with the restriction of $\Omega$ to the reached phase region. Exhaustion by regular tubes with bounded elapsed time and finitely many regular collisions, followed by monotone convergence, gives the asserted measure identity. The exceptional singular and finite-accumulation trajectories are null in the admissible billiard class. This is the weighted Santal\'o flow-tube argument; see also Theorem~1.1 of Stoyanov~\cite{Stoyanov} for its smooth-obstacle formulation. The tube argument supplies exactly the version needed for the almost-everywhere regular piecewise smooth billiards used here. It introduces no uniform collision bound and no nontrapping hypothesis. Unreached or trapped phase components simply remain in the nonnegative difference in \eqref{eq:domination}.
+
+The second inequality in \eqref{eq:length-sandwich} is the total-mass inequality in \eqref{eq:domination}. The first is the pointwise path-length inequality.
+\end{proof}
+
+For a general coupling $\nu$, define its chord occupation by
+\begin{equation}\label{eq:Xi}
+\Xi_\nu(f)
+=\int_{r>0}r\int_0^1
+f((1-t)n_1+tn_2,u_{12})\,dt\,d\nu,
+\qquad
+u_{12}=\frac{n_2-n_1}{r}.
+\end{equation}
+The zero-length part contributes zero. For continuous $f$ on $\overline B\times S$, the integrated kernel in \eqref{eq:Xi} extends continuously by zero at $r=0$, since its absolute value is at most $r\|f\|_\infty$. Hence $\nu\mapsto\Xi_\nu$ is weakly continuous.
+
+\begin{lemma}[Convergence from paths to chords]\label{lem:convergence}
+Suppose $\nu_{D_j}\rightharpoonup\nu$ and
+\begin{equation}\label{eq:length-gap}
+\int(\ell_{D_j}-r)\,d\mu\longrightarrow0.
+\end{equation}
+Then $P_{D_j}\rightharpoonup\Xi_\nu$.
+\end{lemma}
+
+\begin{proof}
+Consider a unit-speed path of length $\ell$ with endpoint distance $r>0$ and chord direction $u$. Put $e=\ell-r\ge0$. Since $\int_0^\ell u_D(t)\,dt=ru$,
+\begin{equation}\label{eq:velocity-defect}
+\int_0^\ell|u_D(t)-u|^2\,dt=2e,
+\qquad
+\int_0^\ell|u_D(t)-u|\,dt\le\sqrt{2\ell e}.
+\end{equation}
+The linearly reparametrized chord also satisfies
+\begin{equation}\label{eq:position-defect}
+\sup_{0\le t\le\ell}
+\left|x_D(t)-n_1-\frac t\ell(n_2-n_1)\right|
+\le\sqrt{2\ell e}+e.
+\end{equation}
+For a bounded Lipschitz test function $f$, compare its integral on the path with its integral along this parametrized chord. On paths with $\ell\le R$, where $R>2$ is fixed, \eqref{eq:velocity-defect}--\eqref{eq:position-defect} bound the integrated error by
+\[
+C_{R,f}\left[\left(\int e\,d\mu\right)^{1/2}
++\int e\,d\mu\right].
+\]
+Replacing the chord prefactor $\ell$ by $r$ contributes at most $\|f\|_\infty\int e\,d\mu$.
+
+The long-path tail needs no separate moment hypothesis. Since $r\le2$, on $\ell>R$ one has
+\[
+\ell\le\left(1+\frac2{R-2}\right)e.
+\]
+Thus both path and chord tail contributions tend to zero under \eqref{eq:length-gap}. When $r=0$, the entire path contribution is bounded by $\|f\|_\infty\ell=\|f\|_\infty e$. Consequently $P_{D_j}(f)-\Xi_{\nu_{D_j}}(f)\to0$. Weak continuity of \eqref{eq:Xi} gives the result for Lipschitz $f$, and uniform approximation gives it for all continuous test functions.
+\end{proof}
+
+\begin{theorem}[Rigidity of saturated volume relaxation]\label{thm:rigidity}
+Let $D_j$ be admissible bodies with $a(D_j)=a_j\to a\in[0,1]$. Suppose
+\begin{equation}\label{eq:saturation}
+F_1(\nu_{D_j})-a_j\longrightarrow0,
+\qquad \nu_{D_j}\rightharpoonup\nu.
+\end{equation}
+Then
+\begin{equation}\label{eq:isotropic}
+\Xi_\nu=(1-a)\Omega.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+The two nonnegative deficits in \eqref{eq:length-sandwich} sum to
+\[
+h(1-a_j)-\int r\,d\nu_{D_j}
+=h\bigl(F_1(\nu_{D_j})-a_j\bigr)\longrightarrow0.
+\]
+Therefore \eqref{eq:length-gap} holds, and the total mass of
+\[
+\ind_{B\setminus D_j}\Omega-P_{D_j}
+\]
+tends to zero. Extracting a subsequence if needed, weak-star compactness in $L^\infty(B)$ gives
+\[
+\ind_{D_j}\overset{*}{\rightharpoonup}\rho,
+\qquad 0\le\rho\le1,
+\qquad\int_B\rho\,dx=a b_d.
+\]
+Lemma~\ref{lem:convergence} and the vanishing nonnegative phase deficit imply
+\begin{equation}\label{eq:rho}
+\Xi_\nu=(1-\rho(x))\Omega.
+\end{equation}
+
+Every full chord has its endpoints on $S$. Thus for $\phi\in C_c^\infty(B)$ and any continuous $\psi:S\to\R$,
+\begin{equation}\label{eq:streaming}
+\int\psi(u)u\cdot\nabla\phi(x)\,d\Xi_\nu(x,u)=0.
+\end{equation}
+Indeed the inner line integral is $\psi(u)(\phi(n_2)-\phi(n_1))=0$. Take $\psi(u)=u_k$ and use
+\[
+\int_Su_i u_k\,du=\frac{s}{d}\delta_{ik}.
+\]
+Equations \eqref{eq:rho}--\eqref{eq:streaming} show that every distributional derivative of $\rho$ vanishes. The ball is connected, so $\rho$ is almost everywhere constant. Its integral makes this constant $a$, proving \eqref{eq:isotropic}.
+\end{proof}
+
+\begin{corollary}[Exact chord flux]\label{cor:chordlaw}
+Under the hypotheses of Theorem~\ref{thm:rigidity}, push the part of $\nu$ with $r>0$ forward by $(n_1,n_2)\mapsto(n_1,u_{12})$, and call the resulting measure $\zeta_\nu$. Then
+\begin{equation}\label{eq:flux}
+\zeta_\nu=(1-a)\mu_0,
+\qquad
+d\mu_0(n,u)=\frac{(-n\cdot u)_+}{c}\,dn\,du.
+\end{equation}
+In particular,
+\begin{equation}\label{eq:zero-mass}
+\nu(r>0)=1-a,\qquad\nu(r=0)=a.
+\end{equation}
+Writing $r=2\sin\eta$, the positive-angle marginal is exactly
+\begin{equation}\label{eq:eta-law}
+d(\eta_\#\nu)(\eta)
+=(1-a)(d-1)\cos^{d-2}\eta\sin\eta\,d\eta,
+\quad 0<\eta<\frac\pi2.
+\end{equation}
+\end{corollary}
+
+\begin{proof}
+Free Santal\'o coordinates identify the interior phase space with pairs consisting of an incoming chord and a position along that chord. In these coordinates $\Omega$ is $d\mu_0\,dt$ for $0<t<r(n,u)$, whereas $\Xi_\nu$ is $d\zeta_\nu\,dt$. Equation \eqref{eq:isotropic} therefore gives \eqref{eq:flux}. Explicitly, first restrict to chords of length at least $\varepsilon$ and test on the first $\varepsilon/2$ units of each chord, then take a countable union as $\varepsilon\downarrow0$. This avoids any boundary trace assumption.
+
+The measure $\mu_0$ has total mass one. Its half-central-angle density is $(d-1)\cos^{d-2}\eta\sin\eta$, obtained from the cosine flux law by setting the incidence angle equal to $\pi/2-\eta$. The remaining assertions follow.
+\end{proof}
+
+\section{Optimal angular plans cannot satisfy the chord law}\label{sec:obstruction}
+
+We now exclude every relaxed optimum satisfying \eqref{eq:isotropic}, for every possible positive supporting slope. An optimal coupling may be taken exchange-symmetric. Indeed swapping its two endpoint states leaves both costs and marginals unchanged, and reverses only the chord velocity. Since $(1-a)\Omega$ is invariant under $u\mapsto-u$, symmetrization preserves \eqref{eq:isotropic}. Actual billiard couplings are also symmetric directly by time reversal.
+
+By Lemma~\ref{lem:haar}, an optimal four-vector coupling projects to an optimal angular plan $\chi$, and the pointwise cost equals $K_\lambda$ almost everywhere. Thus its chord angle must be a pointwise minimizing angle described in Section~\ref{sec:angular}. The angular plan is optimal for the cost
+\[
+C(\varphi,\psi)=\kappa_\Lambda(\varphi+\psi).
+\]
+For this continuous cost on a compact square, the support of an optimal plan satisfies the two-point inequality
+\begin{equation}\label{eq:2cycle}
+C(x,y)+C(x',y')\le C(x,y')+C(x',y)
+\end{equation}
+for any two support points. One can obtain this necessary condition directly: a strict violation persists on two small product neighborhoods with positive transported mass, and exchanging equal amounts of their destination marginals strictly decreases the cost. No uniqueness or graph structure of the whole optimal plan is assumed.
+
+\subsection{The interior slope range $0<\Lambda<1$}
+
+\begin{lemma}[A local diagonal property]\label{lem:localdiag}
+Fix $0<\Lambda<1$. Every exchange-symmetric optimal angular plan has a number $\varepsilon_0>0$ such that
+\begin{equation}\label{eq:localdiag}
+(x,y)\in\supp\chi,\quad 0\le x\le\varepsilon_0
+\quad\Longrightarrow\quad y=x.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Write $\kappa=\kappa_\Lambda$, $t_0=\pi-\arcsin\Lambda$, and define
+\[
+H(y)=2\kappa(y)-\kappa(0)-\kappa(2y),
+\qquad0\le y\le\frac\pi2.
+\]
+We first prove
+\begin{equation}\label{eq:Hpositive}
+H(y)>0\qquad(0<y\le\pi/2).
+\end{equation}
+For $0<y\le t_0/2$, strict concavity gives this directly. Equivalently $H'(y)=2(\kappa'(y)-\kappa'(2y))>0$ on the corresponding open interval.
+
+For $t_0/2<y<\pi/2$, we have $y<t_0<2y$, and hence
+\[
+H'(y)=2\{\sin2y-\Lambda\cos\eta_\Lambda(y)\}.
+\]
+This derivative is strictly decreasing: $\sin2y$ decreases because $2y>t_0>\pi/2$, while $\cos\eta_\Lambda(y)$ increases. Therefore $H$ is concave on this latter interval, so its minimum there lies at an endpoint.
+
+The left endpoint has positive value. For the right endpoint, use $\kappa(0)=2\Lambda-1$ and $\kappa(\pi)=-1$ to obtain
+\[
+H(\pi/2)=2\{\kappa(\pi/2)+1-\Lambda\}>0.
+\]
+To verify the strict inequality, let $\eta$ minimize \eqref{eq:kappa} at $\theta=\pi/2$, so $0\le\eta\le\pi/4$. Then
+\begin{align*}
+\kappa(\pi/2)+1-\Lambda
+&=1-\Lambda-\sin2\eta+2\Lambda\sin\eta\\
+&=(1-\Lambda)(1-\sin2\eta)
++2\Lambda\sin\eta(1-\cos\eta)>0.
+\end{align*}
+The two nonnegative terms cannot simultaneously vanish when $0<\Lambda<1$. This proves \eqref{eq:Hpositive}.
+
+Fix $\delta=t_0/4$. By continuity and compactness, \eqref{eq:Hpositive} implies that for some $0<\varepsilon_0<\delta$,
+\[
+2\kappa(x+y)-\kappa(2x)-\kappa(2y)>0
+\quad\text{if }0\le x\le\varepsilon_0,\ \delta\le y\le\pi/2.
+\]
+Such a support point is impossible: exchange symmetry also puts $(y,x)$ in the support, contradicting \eqref{eq:2cycle}. Hence a support point with $x\le\varepsilon_0$ must have $y<\delta$. Then $2x,2y<t_0$, and strict concavity gives the same forbidden inequality unless $x=y$. This proves \eqref{eq:localdiag}.
+\end{proof}
+
+\begin{proposition}\label{prop:interior}
+Let $0<a<1$ and $0<\lambda<\widehat\lambda$. No minimizer of $I_d(\lambda)$ can satisfy $\Xi_\nu=(1-a)\Omega$.
+\end{proposition}
+
+\begin{proof}
+Suppose such a minimizer exists and symmetrize it. Let $\chi$ be its optimal angular projection. For all sufficiently small $x>0$, Lemma~\ref{lem:localdiag} says that the entire angular marginal on $0\le\varphi\le x$ is paired diagonally. The corresponding pointwise minimizing chord is unique and has positive length, since $2x<t_0$.
+
+Put $t=\pi/2-\eta$. The minimizing-angle equation near $t=0$ gives
+\begin{equation}\label{eq:fLambda}
+\varphi=f_\Lambda(t):=t-\frac12\arcsin(\Lambda\sin t).
+\end{equation}
+This function is strictly increasing near zero because $f_\Lambda'(0)=1-\Lambda/2>0$. Conversely, a chord with sufficiently small $t$ has sufficiently small sum $\varphi+\psi$, so both incidence angles are in the diagonal region of Lemma~\ref{lem:localdiag}. Thus for every sufficiently small $t>0$, the marginal event $0\le\varphi\le f_\Lambda(t)$ coincides, up to null sets, with the event that a positive chord has parameter at most $t$. The marginal law \eqref{eq:sigma} and the exact chord law \eqref{eq:eta-law} imply
+\begin{equation}\label{eq:ratio}
+\sin^{d-1}(f_\Lambda(t))
+=(1-a)\sin^{d-1}t.
+\end{equation}
+Consequently $\sin(f_\Lambda(t))/\sin t$ would be constant on a nonempty interval next to zero.
+
+Taylor expansion gives
+\begin{equation}\label{eq:taylor}
+\frac{\sin\left(t-\frac12\arcsin(\Lambda\sin t)\right)}{\sin t}
+=1-\frac\Lambda2
++\frac{\Lambda(4-2\Lambda-\Lambda^2)}{16}\,t^2
++O(t^4).
+\end{equation}
+For completeness, $\arcsin(\Lambda\sin t)=\Lambda t+(\Lambda^3-\Lambda)t^3/6+O(t^5)$; substitution into the sine quotient yields \eqref{eq:taylor}. Its quadratic coefficient is strictly positive for $0<\Lambda<1$. This contradicts \eqref{eq:ratio}.
+\end{proof}
+
+\subsection{The endpoint slope $\Lambda=1$}
+
+At $\Lambda=1$, zero-length chords are also pointwise minimizers for small diagonal incidence angles. It would therefore be incorrect to apply the zero-length angular tail restriction from $\Lambda<1$. The following argument handles this degeneracy directly.
+
+\begin{proposition}\label{prop:endpoint}
+Let $0<a<1$. No minimizer of $I_d(\widehat\lambda)$ can satisfy $\Xi_\nu=(1-a)\Omega$.
+\end{proposition}
+
+\begin{proof}
+Again symmetrize a hypothetical minimizer and project to an optimal angular plan $\chi$. Its cost is $\cos(\varphi+\psi)$. For a support point $(\varphi,\psi)$, comparison with its transpose gives
+\[
+2\cos(\varphi+\psi)
+\le\cos2\varphi+\cos2\psi
+=2\cos(\varphi+\psi)\cos(\varphi-\psi).
+\]
+Hence every support point with $\varphi+\psi<\pi/2$ lies on the diagonal.
+
+Every positive-length minimizing chord has
+\[
+\eta=\frac\pi2-(\varphi+\psi)>0.
+\]
+The exact law \eqref{eq:eta-law} assigns positive mass to every subinterval of $0<\eta<\pi/2$, since $a<1$. Therefore the closed support of $\chi$ contains
+\begin{equation}\label{eq:diagfull}
+(x,x)\qquad\text{for every }0<x<q:=\frac\pi4.
+\end{equation}
+
+For any other support point $(u,v)$, comparison with $(x,x)$ yields
+\begin{align}
+&\cos(u+v)+\cos2x-\cos(u+x)-\cos(v+x)\nonumber\\
+&\hspace{1cm}=-4\cos\frac{u+v+2x}{2}
+\sin\frac{u-x}{2}\sin\frac{v-x}{2}\le0.
+\label{eq:coscycle}
+\end{align}
+If $u,v\ge q$ with at least one strictly larger, taking $x<q$ sufficiently close to $q$ makes the cosine negative and both sine factors positive. This contradicts \eqref{eq:coscycle}. Thus no such support point exists.
+
+Now suppose $0<u<q<v\le\pi/2$. Taking $x\uparrow u$ from below in \eqref{eq:coscycle} gives $3u+v\le\pi$; taking $x\downarrow u$ from above gives $3u+v\ge\pi$. Consequently
+\begin{equation}\label{eq:threeone}
+3u+v=\pi.
+\end{equation}
+The case $u=0<v$ is excluded by taking $x>0$ sufficiently small in \eqref{eq:coscycle}. Thus every support point with $v>q$ has $u<q$ and obeys \eqref{eq:threeone}.
+
+For sufficiently small $\varepsilon>0$, the second-marginal mass in $(q,q+\varepsilon)$ must therefore be matched entirely to the first-marginal interval $(q-\varepsilon/3,q)$. Hence
+\begin{equation}\label{eq:capacity}
+\sigma((q,q+\varepsilon))
+\le\sigma((q-\varepsilon/3,q)).
+\end{equation}
+The density $w_d(x)=(d-1)\sin^{d-2}x\cos x$ is continuous and strictly positive at $q$. Dividing \eqref{eq:capacity} by $\varepsilon$ and taking the limit gives $w_d(q)\le w_d(q)/3$, a contradiction. This works for every $d\ge2$.
+\end{proof}
+
+\section{Proof of the main theorem}\label{sec:mainproof}
+
+Fix $0<a<1$ and suppose $M_d(a)=L_d(a)$. Choose admissible bodies $D_j$ of volume fraction $a$ with $\F(D_j)\to L_d(a)$. By Lemma~\ref{lem:positive}, choose a maximizing support slope $0<\lambda_*\le\widehat\lambda$. The exact decomposition
+\begin{align}
+\F(D_j)-L_d(a)
+={}&\bigl[F_2(\nu_{D_j})-\lambda_*F_1(\nu_{D_j})
+-I_d(\lambda_*)\bigr]\nonumber\\
+&+\lambda_*\bigl[F_1(\nu_{D_j})-a\bigr]
+\label{eq:deficit-decomposition}
+\end{align}
+is a sum of two nonnegative terms. Therefore both tend to zero.
+
+By weak compactness of $\Gamma_{\mu,\mu}$, pass to a subsequence with $\nu_{D_j}\rightharpoonup\nu$. Continuity of the cost makes $\nu$ a minimizer of $I_d(\lambda_*)$. The second term in \eqref{eq:deficit-decomposition} and Theorem~\ref{thm:rigidity} give
+\[
+\Xi_\nu=(1-a)\Omega.
+\]
+If $\lambda_*<\widehat\lambda$, this contradicts Proposition~\ref{prop:interior}; if $\lambda_*=\widehat\lambda$, it contradicts Proposition~\ref{prop:endpoint}. Thus \eqref{eq:strict} holds.
+
+To prove the uniform assertion, suppose there are $a_j\in[a_0,a_1]$ and admissible $D_j$ with $a(D_j)=a_j$ and $\F(D_j)-L_d(a_j)\to0$. After a subsequence, $a_j\to a_*\in[a_0,a_1]$. Choose a positive maximizing slope $\lambda_*$ at $a_*$. Continuity of $L_d$ gives
+\[
+\F(D_j)-\lambda_*a_j-I_d(\lambda_*)\longrightarrow0.
+\]
+Decomposing this expression as in \eqref{eq:deficit-decomposition} now shows that $F_1(\nu_{D_j})-a_j\to0$ and that every weak limit is optimal at $\lambda_*$. The varying-volume version of Theorem~\ref{thm:rigidity} gives $\Xi_\nu=(1-a_*)\Omega$, again contradicted by Propositions~\ref{prop:interior} and \ref{prop:endpoint}. This proves \eqref{eq:uniform} and completes the theorem.\hfill$\square$
+
+\section{Scope and verification status}
+
+The proved separation concerns the exact transport relaxation in \cite{PR}, including its optimization over the supporting slope. It is therefore stronger than comparing the geometric optimum with one selected elementary affine or quadratic estimate. A numerical plot of a discretized transport problem is neither used as an input nor treated as an exact value.
+
+The argument uses only the standard regular billiard flow and its Liouville measure, weak compactness of probability measures and bounded densities, the pointwise scalar minimization from \cite{PR}, and the explicit calculations above. In particular it uses no external AI-produced theorem and no hypothesis restricting the number of reflections along an approximating sequence. The gap in Theorem~\ref{thm:main} is existential. Producing its best quantitative size, finding $M_d(a)$ itself, and identifying sharp endpoint asymptotics are separate problems.
+
+This manuscript was developed with AI assistance and checked within that process. It has not undergone external peer review or a formal proof-assistant verification. The citations identify the prior definitions, relaxation, scalar minimization, and weighted billiard phase-volume formula; the occupation rigidity and the incompatibility arguments are the deductions presented in this manuscript.
+
+\begin{thebibliography}{9}
+
+\bibitem{PR}
+A.~Plakhov and V.~Roshchina,
+\textit{The problem of optimal camouflaging},
+SIAM Journal on Mathematical Analysis \textbf{57} (2025), no.~1, 95--117.
+\href{https://doi.org/10.1137/24M1636976}{doi:10.1137/24M1636976}.
+Preprint version used for equation and theorem numbering:
+\href{https://arxiv.org/abs/2401.08928v2}{arXiv:2401.08928v2}, December 2024.
+
+\bibitem{Stoyanov}
+L.~Stoyanov,
+\textit{Santal\'o's formula and stability of trapping sets of positive measure},
+Journal of Differential Equations \textbf{263} (2017), 2991--3008.
+\href{https://arxiv.org/abs/1601.03828v2}{arXiv:1601.03828v2}, especially Theorem~1.1.
+
+\bibitem{Plakhov2017}
+A.~Plakhov,
+\textit{The problem of camouflaging via mirror reflections},
+Proceedings of the Royal Society A \textbf{473} (2017), 20170147.
+\href{https://arxiv.org/abs/1702.04199}{arXiv:1702.04199}.
+
+\bibitem{Survey}
+A.~Plakhov,
+\textit{The magic and mystery of Newton's least resistance problem},
+Journal of Convex Analysis \textbf{34} (2027), no.~1, 504--513.
+\href{https://doi.org/10.68381/jca34033}{doi:10.68381/jca34033}.
+Online text consulted on December 10, 2026; the PDF records acceptance on September 30, 2026. See Section~5.3.
+
+\end{thebibliography}
+\end{document}
